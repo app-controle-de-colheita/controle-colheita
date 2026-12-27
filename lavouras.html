@@ -18,15 +18,29 @@
     </div>
   </header>
 
+  <nav class="nav-principal">
+    <a href="lavouras.html" class="ativa" aria-current="page">🌱 Lavouras</a>
+    <a href="contas.html">💰 Gastos e lucro</a>
+  </nav>
+
   <main class="container">
     <h1 style="margin-bottom:1rem;">Visão geral</h1>
 
     <div id="msg" class="mensagem escondido"></div>
 
+    <!-- Fechamento do ano corrente (todas as lavouras menos todos os gastos) -->
+    <a id="faixa-ano" class="faixa-ano escondido" href="contas.html">
+      <span>
+        <span class="rotulo" id="fa-rotulo"></span>
+        <strong class="valor" id="fa-valor"></strong>
+      </span>
+      <span class="detalhe" id="fa-detalhe"></span>
+    </a>
+
     <!-- Overview consolidado -->
     <div id="overview" class="cards-resumo escondido">
-      <div class="card-stat destaque">
-        <div class="rotulo">Receita líquida total</div>
+      <div class="card-stat">
+        <div class="rotulo">Receita líquida das colheitas</div>
         <div class="valor" id="ov-receita-liquida">—</div>
       </div>
       <div class="card-stat">

@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gastos e lucro — Morango Colheita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.6/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <header class="topo">
+    <div class="marca"><a href="lavouras.html" style="color:inherit; text-decoration:none;">Morango Colheita</a></div>
+    <div class="usuario">
+      <span id="nome-usuario"></span>
+      <button class="sair" id="btn-sair">Sair</button>
+    </div>
+  </header>
+
+  <nav class="nav-principal">
+    <a href="lavouras.html">🌱 Lavouras</a>
+    <a href="contas.html" class="ativa" aria-current="page">💰 Gastos e lucro</a>
+  </nav>
+
+  <main class="container">
+    <div class="acoes-topo">
+      <h1 style="margin:0;">Gastos e lucro</h1>
+      <div class="seletor-ano">
+        <label for="ano">Ano</label>
+        <select id="ano"></select>
+      </div>
+    </div>
+
+    <div id="msg" class="mensagem escondido" role="status"></div>
+
+    <div class="tabs">
+      <button class="ativa" data-aba="resumo">Resumo do ano</button>
+      <button data-aba="lancar">Lançar gasto</button>
+      <button data-aba="gastos">Gastos</button>
+    </div>
+
+    <!-- =============== RESUMO =============== -->
+    <div class="aba-conteudo" data-aba="resumo">
+      <div id="aviso-sem-gastos" class="mensagem aviso escondido">Nenhum gasto lançado neste ano. O lucro abaixo ainda só desconta embalagem.</div>
+
+      <div class="cards-resumo">
+        <div class="card-stat destaque" id="card-resultado">
+          <div class="rotulo" id="r-rotulo">Lucro</div>
+          <div class="valor" id="r-resultado">—</div>
+        </div>
+        <div class="card-stat">
+          <div class="rotulo">Vendas</div>
+          <div class="valor" id="r-vendas">—</div>
+        </div>
+        <div class="card-stat">
+          <div class="rotulo">Gastos</div>
+          <div class="valor" id="r-gastos">—</div>
+        </div>
+        <div class="card-stat">
+          <div class="rotulo">Embalagem</div>
+          <div class="valor" id="r-embalagem">—</div>
+        </div>
+      </div>
+
+      <div class="card bloco">
+        <h2>Mês a mês (R$)</h2>
+        <div class="grafico-wrap"><canvas id="grafico-meses" role="img" aria-label="Vendas e custos por mês. Os mesmos valores estão na tabela abaixo."></canvas></div>
+        <div class="rolagem-x bloco">
+          <table class="tabela-colheitas tabela-contas">
+            <thead><tr><th>Mês</th><th class="num">Vendas</th><th class="num">Embalagem</th><th class="num">Gastos</th><th class="num">Resultado</th></tr></thead>
+            <tbody id="corpo-meses"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="card bloco">
+        <h2>Para onde foi o dinheiro</h2>
+        <div id="lista-categorias"></div>
+      </div>
+
+      <div class="card bloco">
+        <h2>Quanto cada lavoura vendeu (R$)</h2>
+        <p style="color:var(--cor-texto-fraco); margin-top:-.5rem;">Vendas menos embalagem. Os gastos gerais não são divididos por lavoura.</p>
+        <div class="rolagem-x">
+          <table class="tabela-colheitas tabela-contas">
+            <thead><tr><th>Lavoura</th><th class="num">Colheitas</th><th class="num">Vendas</th><th class="num">Embalagem</th><th class="num">Líquido</th></tr></thead>
+            <tbody id="corpo-lavouras"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- =============== LANCAR =============== -->
+    <div class="aba-conteudo escondido" data-aba="lancar">
+      <div class="card">
+        <h2 id="titulo-form">Lançar gasto</h2>
+        <p style="color:var(--cor-texto-fraco); margin-top:-.5rem;">Vale para todas as lavouras juntas. Embalagem não entra aqui: ela já é descontada em cada colheita.</p>
+        <div id="msg-form" class="mensagem escondido" role="status"></div>
+        <form id="form-gasto">
+          <div class="grid-dois">
+            <div class="form-grupo">
+              <label for="g-data">Data</label>
+              <input type="date" id="g-data" required min="2000-01-01" max="2100-12-31">
+            </div>
+            <div class="form-grupo">
+              <label for="g-valor">Valor (R$)</label>
+              <input type="number" id="g-valor" required min="0.01" step="0.01" inputmode="decimal" placeholder="0,00">
+            </div>
+          </div>
+          <div class="form-grupo">
+            <label for="g-descricao">O que foi</label>
+            <input type="text" id="g-descricao" required maxlength="200" placeholder="Ex: Nitrato de cálcio, 10 sacos">
+          </div>
+          <div class="grid-dois">
+            <div class="form-grupo">
+              <label for="g-categoria">Categoria</label>
+              <select id="g-categoria" required></select>
+            </div>
+            <div class="form-grupo">
+              <label for="g-fornecedor">Onde comprou (opcional)</label>
+              <input type="text" id="g-fornecedor" maxlength="120">
+            </div>
+          </div>
+          <div class="form-grupo">
+            <label for="g-obs">Observação (opcional)</label>
+            <textarea id="g-obs" rows="2" maxlength="500"></textarea>
+          </div>
+          <div style="display:flex; gap:.5rem; justify-content:flex-end;">
+            <button type="button" class="btn secundario escondido" id="btn-cancelar-edicao">Cancelar edição</button>
+            <button type="submit" class="btn" id="btn-salvar">Salvar gasto</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- =============== LISTA =============== -->
+    <div class="aba-conteudo escondido" data-aba="gastos">
+      <div class="card">
+        <div class="acoes-topo">
+          <div class="filtro-gastos">
+            <label for="filtro-categoria">Categoria</label>
+            <select id="filtro-categoria"></select>
+          </div>
+          <button class="btn secundario" id="btn-csv">Exportar CSV</button>
+        </div>
+        <div class="rolagem-x">
+          <table class="tabela-colheitas tabela-contas" id="tabela-gastos">
+            <thead><tr><th>Data</th><th>Gasto</th><th class="num">Valor (R$)</th><th></th></tr></thead>
+            <tbody id="corpo-gastos"></tbody>
+            <tfoot><tr><td colspan="2">Total</td><td class="num" id="total-gastos"></td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <div id="gastos-vazio" class="vazio escondido">Nenhum gasto encontrado.</div>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="js/contas.js"></script>
+</body>
+</html>
