@@ -88,6 +88,7 @@ async function requisicao(metodo, caminho, corpo, opcoes = {}) {
 export const api = {
   get: (caminho, opcoes) => requisicao('GET', caminho, null, opcoes),
   post: (caminho, corpo, opcoes) => requisicao('POST', caminho, corpo, opcoes),
+  put: (caminho, corpo, opcoes) => requisicao('PUT', caminho, corpo, opcoes),
   patch: (caminho, corpo, opcoes) => requisicao('PATCH', caminho, corpo, opcoes),
   delete: (caminho, opcoes) => requisicao('DELETE', caminho, null, opcoes),
 };

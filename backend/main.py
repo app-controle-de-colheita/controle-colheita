@@ -9,8 +9,10 @@ from auth import usuario_atual
 from config import CORS_ORIGINS
 from db import Base, engine
 from models import Usuario
+from routers import anual as anual_router
 from routers import auth as auth_router
 from routers import colheitas as colheitas_router
+from routers import gastos as gastos_router
 from routers import lavouras as lavouras_router
 from routers import resumo as resumo_router
 from routers import resumo_geral as resumo_geral_router
@@ -33,6 +35,8 @@ app.include_router(lavouras_router.router)
 app.include_router(colheitas_router.router)
 app.include_router(resumo_router.router)
 app.include_router(resumo_geral_router.router)
+app.include_router(gastos_router.router)
+app.include_router(anual_router.router)
 
 # Serve o frontend em /app/ durante desenvolvimento.
 # Em producao o frontend ficara no GitHub Pages.

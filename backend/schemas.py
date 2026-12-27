@@ -1,4 +1,6 @@
 from datetime import date, datetime
+from typing import Literal
+
 from pydantic import BaseModel, ConfigDict, EmailStr, Field
 
 
@@ -96,3 +98,27 @@ class ColheitaOut(ColheitaBase):
     id: int
     lavoura_id: int
     criada_em: datetime
+
+
+# ---------- Gasto ----------
+
+# Embalagem fica de fora de propósito: já é descontada em cada colheita.
+CategoriaGasto = Literal[
+    "mudas", "adubo", "defensivos", "substrato", "mao_de_obra", "energia_agua",
+    "frete_combustivel", "equipamentos", "estrutura", "arrendamento", "impostos", "outros",
+]
+
+
+class GastoCriar(BaseModel):
+    data: date = Field(ge=date(2000, 1, 1), le=date(2100, 12, 31))
+    categoria: CategoriaGasto
+    descricao: str = Field(min_length=1, max_length=200)
+    fornecedor: str | None = Field(default=None, max_length=120)
+    valor: float = Field(gt=0, le=100_000_000, allow_inf_nan=False)
+    observacao: str | None = Field(default=None, max_length=500)
+
+
+class GastoOut(GastoCriar):
+    model_config = ConfigDict(from_attributes=True)
+    id: int
+    criado_em: datetime

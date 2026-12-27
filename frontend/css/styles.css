@@ -351,3 +351,74 @@ a:hover { text-decoration: underline; }
 .tabela-colheitas .btn-icone:hover { background: var(--cor-borda); color: var(--cor-texto); }
 .tabela-colheitas .btn-icone.excluir:hover { color: var(--cor-erro); }
 
+
+/* ============ Navegacao principal ============ */
+.nav-principal {
+  background: var(--cor-superficie);
+  border-bottom: 1px solid var(--cor-borda);
+  display: flex;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.nav-principal a {
+  padding: 0.75rem 1rem;
+  color: var(--cor-texto-fraco);
+  border-bottom: 2px solid transparent;
+}
+.nav-principal a:hover { text-decoration: none; color: var(--cor-primaria); }
+.nav-principal a.ativa {
+  color: var(--cor-primaria);
+  border-bottom-color: var(--cor-primaria);
+  font-weight: 500;
+}
+
+/* ============ Faixa do ano (tela de lavouras) ============ */
+.faixa-ano {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.25rem;
+  margin-bottom: 0.75rem;
+  border-radius: var(--raio);
+  background: var(--cor-verde-escura);
+  color: #fff;
+}
+.faixa-ano:hover { text-decoration: none; filter: brightness(1.08); }
+.faixa-ano.prejuizo { background: var(--cor-primaria-escura); }
+.faixa-ano .rotulo { display: block; font-size: 0.85rem; }
+.faixa-ano .valor { font-size: 1.75rem; line-height: 1.2; }
+.faixa-ano .detalhe { font-size: 0.9rem; }
+
+/* ============ Contas do ano ============ */
+.card-stat.prejuizo { background: var(--cor-primaria-escura); border-color: var(--cor-primaria-escura); }
+.card-stat.prejuizo .rotulo,
+.card-stat.prejuizo .valor { color: #fff; }
+.seletor-ano { display: flex; align-items: center; gap: 0.5rem; }
+.seletor-ano select,
+.filtro-gastos select {
+  padding: 0.5rem 0.75rem;
+  border: 1px solid var(--cor-borda);
+  border-radius: 8px;
+  font: inherit;
+  background: #fff;
+}
+.bloco { margin-top: 1rem; }
+.rolagem-x { overflow-x: auto; }
+.tabela-colheitas .num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.tabela-colheitas tfoot td { padding: 0.6rem 0.5rem; font-weight: 600; }
+.negativo { color: var(--cor-erro); }
+.linha-categoria { margin-bottom: 0.75rem; }
+.linha-categoria .topo-linha { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.92rem; }
+.linha-categoria .trilho { height: 8px; margin-top: 0.25rem; }
+.linha-categoria .barra { height: 100%; min-width: 2px; background: var(--cor-primaria); border-radius: 0 4px 4px 0; }
+@media (max-width: 600px) {
+  .card-stat { padding: 0.85rem; }
+  .card-stat .valor { font-size: 1.15rem; }
+  .tabela-contas { font-size: 0.78rem; }
+  .tabela-contas thead th { font-size: 0.72rem; text-transform: none; letter-spacing: 0; }
+  .tabela-contas thead th, .tabela-contas tbody td, .tabela-contas tfoot td { padding-left: 0.2rem; padding-right: 0.2rem; }
+  .tabela-contas .btn-icone { padding: 0.4rem 0.2rem; }
+  .tabela-contas td.acoes { padding-left: 0; }
+}

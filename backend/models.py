@@ -59,3 +59,19 @@ class Colheita(Base):
     criada_em: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())
 
     lavoura: Mapped["Lavoura"] = relationship(back_populates="colheitas")
+
+
+class Gasto(Base):
+    """Gasto geral do produtor. Não pertence a uma lavoura: vale pra todas juntas."""
+
+    __tablename__ = "gasto"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    usuario_id: Mapped[int] = mapped_column(ForeignKey("usuario.id", ondelete="CASCADE"), index=True)
+    data: Mapped[date] = mapped_column(Date, index=True)
+    categoria: Mapped[str] = mapped_column(String(40))
+    descricao: Mapped[str] = mapped_column(String(200))
+    fornecedor: Mapped[str | None] = mapped_column(String(120), nullable=True)
+    valor: Mapped[float] = mapped_column(Float)
+    observacao: Mapped[str | None] = mapped_column(String(500), nullable=True)
+    criado_em: Mapped[datetime] = mapped_column(DateTime, server_default=func.now())

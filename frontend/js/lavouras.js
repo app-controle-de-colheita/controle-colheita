@@ -77,6 +77,21 @@ function renderOverview(rg) {
   document.getElementById('ov-colheitas').textContent = numero(rg.total_colheitas);
 }
 
+async function carregarFaixaAno() {
+  try {
+    const r = await api.get('/controle-anual');
+    const faixa = document.getElementById('faixa-ano');
+    const prejuizo = r.resultado < 0;
+    document.getElementById('fa-rotulo').textContent = `${prejuizo ? 'Prejuízo' : 'Lucro'} em ${r.ano}`;
+    document.getElementById('fa-valor').textContent = moeda(Math.abs(r.resultado));
+    document.getElementById('fa-detalhe').textContent = r.gastos > 0
+      ? `Já descontados ${moeda(r.gastos)} de gastos. Ver contas →`
+      : 'Nenhum gasto lançado ainda. Lançar gastos →';
+    faixa.classList.toggle('prejuizo', prejuizo);
+    faixa.classList.remove('escondido');
+  } catch { /* a faixa é complementar: sem ela a tela de lavouras funciona igual */ }
+}
+
 async function carregar() {
   grade.innerHTML = '';
   gradeEnc.innerHTML = '';
@@ -140,3 +155,4 @@ formNova.addEventListener('submit', async (ev) => {
 });
 
 carregar();
+carregarFaixaAno();
